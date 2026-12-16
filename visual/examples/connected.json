@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "display-mode-connected",
+  "title": "Display mode: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.display-mode",
+      "name": "Display mode",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/display-mode",
+      "version": "0.14.0",
+      "ports": [
+        {
+          "id": "display-mode-configuration",
+          "name": "Display mode configuration",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/display-mode-configuration",
+          "version": "1.0.0",
+          "required": false,
+          "cardinality": "one"
+        },
+        {
+          "id": "display-policy",
+          "name": "Display policy",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/display-policy",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "display-policy",
+          "name": "Display policy",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/display-policy",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "display-mode-configuration",
+          "name": "Display mode configuration",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/display-mode-configuration",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Display mode",
+      "definition": "com.clodhub.display-mode",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "display-policy"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "display-policy"
+      }
+    },
+    {
+      "source": {
+        "instance": "consumer",
+        "port": "display-mode-configuration"
+      },
+      "target": {
+        "instance": "component",
+        "port": "display-mode-configuration"
+      }
+    }
+  ]
+}

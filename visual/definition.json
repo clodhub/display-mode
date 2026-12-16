@@ -1,0 +1,29 @@
+{
+  "id": "com.clodhub.display-mode",
+  "name": "Display mode",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/display-mode",
+  "version": "0.14.0",
+  "ports": [
+    {
+      "id": "display-mode-configuration",
+      "name": "Display mode configuration",
+      "direction": "input",
+      "kind": "interface",
+      "type": "com.clodhub/display-mode-configuration",
+      "version": "1.0.0",
+      "required": false,
+      "cardinality": "one"
+    },
+    {
+      "id": "display-policy",
+      "name": "Display policy",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/display-policy",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": []
+}
